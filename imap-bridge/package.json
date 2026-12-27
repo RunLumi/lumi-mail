@@ -11,7 +11,7 @@
     "test": "node --test test/*.test.js"
   },
   "dependencies": {
-    "smtp-server": "^3.13.4",
+    "smtp-server": "^3.23.1",
     "mailparser": "^3.7.1",
     "dotenv": "^17.4.2"
   },
