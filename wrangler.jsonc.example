@@ -41,8 +41,9 @@
 		// above, or provisioned routing rules will point at a Worker that does
 		// not exist.
 		"CF_EMAIL_WORKER_NAME": "lumimail",
-		// Outbound provider: "cloudflare" (default, verified recipients only) or
-		// "resend" (arbitrary recipients). For "resend", set RESEND_API_KEY via
+		// Outbound provider: "cloudflare" (default; any recipient on Workers Paid with
+		// a sending domain, verified addresses only on Workers Free) or "resend".
+		// For "resend", set RESEND_API_KEY via
 		// `wrangler secret put RESEND_API_KEY` and keep the send_email binding below.
 		"MAIL_PROVIDER": "cloudflare",
 		// Canonical HTTPS origin and a sender on an Email Sending-enabled domain.

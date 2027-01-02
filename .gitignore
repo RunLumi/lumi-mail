@@ -53,6 +53,8 @@ next-env.d.ts
 .wrangler
 .dev.vars*
 wrangler.jsonc
+# The landing site's Worker config holds no account values and is deployed by CI.
+!site/wrangler.jsonc
 
 
 !.dev.vars.example

@@ -140,9 +140,11 @@ npm run deploy
 
 ### Outbound provider (optional)
 
-By default Lumimail sends via Cloudflare's `send_email` binding, which only
-delivers to **destination addresses verified in your Cloudflare account**. To
-send to **arbitrary recipients** on a verified sending domain, set
+By default Lumimail sends via Cloudflare's `send_email` binding. On the Workers
+Paid plan, with a sending domain onboarded to Email Sending (a Cloudflare beta
+for transactional mail, with a daily limit for new accounts), it delivers to any
+recipient; on Workers Free it delivers only to **destination addresses verified
+in your Cloudflare account**. To send through Resend instead, set
 `MAIL_PROVIDER=resend` and provide `RESEND_API_KEY`:
 
 ```bash

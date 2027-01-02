@@ -1,0 +1,18 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "lumimail-site",
+	"compatibility_date": "2026-11-08",
+	"workers_dev": false,
+	"preview_urls": false,
+	// Static files only. This route is more specific than the root site's
+	// runlumi.app/* route, so it takes precedence for /lumi-mail.
+	"assets": {
+		"directory": "./dist",
+		"html_handling": "auto-trailing-slash",
+		"not_found_handling": "404-page"
+	},
+	"routes": [
+		// The wildcard follows the name directly so that /lumi-mail?utm_source=x matches too.
+		{ "pattern": "runlumi.app/lumi-mail*", "zone_name": "runlumi.app" }
+	]
+}

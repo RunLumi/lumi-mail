@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+import { name } from "../content";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+
+<Base title={`Page not found: ${name}`} description={`This ${name} page does not exist.`} noindex>
+	<main id="main">
+		<section class="section" aria-labelledby="missing-h">
+			<div class="wrap stack-4">
+				<h1 id="missing-h">This page does not exist</h1>
+				<p>The address may have changed.</p>
+				<p><a class="btn btn--primary" href={base}>See the Lumimail page</a></p>
+			</div>
+		</section>
+	</main>
+</Base>
