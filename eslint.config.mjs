@@ -4,7 +4,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 
 const eslintConfig = [
   {
-    ignores: [".next/**", ".open-next/**", ".wrangler/**", "coverage/**", "test-results/**"],
+    ignores: [".next/**", ".open-next/**", ".wrangler/**", "coverage/**", "test-results/**", "site/**"],
   },
   ...nextCoreWebVitals,
   ...nextTypeScript,

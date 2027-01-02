@@ -1,0 +1,23 @@
+{
+	"name": "lumimail-site",
+	"private": true,
+	"type": "module",
+	"description": "Landing site served at https://runlumi.app/lumi-mail",
+	"engines": {
+		"node": ">=22.23.4"
+	},
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build && node scripts/postbuild.mjs",
+		"preview": "astro preview",
+		"indexnow": "node scripts/indexnow.mjs",
+		"test": "node --test tests/*.test.mjs",
+		"deploy": "npm run build && npm test && wrangler deploy"
+	},
+	"dependencies": {
+		"astro": "7.4.14"
+	},
+	"devDependencies": {
+		"wrangler": "4.176.0"
+	}
+}

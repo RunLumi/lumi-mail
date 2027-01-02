@@ -1,0 +1,74 @@
+---
+import { canonical as siteUrl, name } from "../content";
+
+interface Props {
+	title: string;
+	description: string;
+	canonical?: string;
+	noindex?: boolean;
+}
+
+const { title, description, canonical, noindex = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const asset = (path: string) => `${base}assets/${path}`;
+const shareImage = `${siteUrl}share.png`;
+// The deploy job's smoke test waits until the live page names the commit it just deployed.
+const build = process.env.GITHUB_SHA ?? "local";
+---
+
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sand" data-buttons="pill" data-motion>
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+	<title>{title}</title>
+	<meta name="description" content={description} />
+	{noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+	{canonical && <link rel="canonical" href={canonical} />}
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content={name} />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
+	<meta property="og:url" content={canonical ?? siteUrl} />
+	<meta property="og:image" content={shareImage} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="The Lumimail landing page with the inbox of a support mailbox" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="theme-color" content="#ffffff" />
+	<meta name="build" content={build} />
+	<meta name="site-kind" content="software" />
+	<meta name="page-type" content="software" />
+	<link rel="icon" href={`${base}favicon.ico`} sizes="any" />
+	<link rel="icon" href={`${base}logo.png`} type="image/png" />
+	<link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href={asset("system.css")} />
+	<link rel="stylesheet" href={asset("ui/base.css")} />
+	<link rel="stylesheet" href={asset("ui/cards.css")} />
+	<link rel="stylesheet" href={asset("motion/motion.css")} />
+	<link rel="stylesheet" href={asset("backgrounds/backgrounds.css")} />
+	<link rel="stylesheet" href={asset("layout/layout.css")} />
+	<link rel="stylesheet" href={asset("icons/icon.css")} />
+	<link rel="stylesheet" href={asset("diagrams/diagram.css")} />
+	<link rel="stylesheet" href={asset("site.css")} />
+	<script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+	<script is:inline src={asset("backgrounds/backgrounds.js")}></script>
+	<script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+	<slot name="head" />
+</head>
+<body id="top">
+	<!-- type: software
+	     deal: hero centred, nav centre (nav-mega was dealt; it needs feature pages this one-page site has not),
+	     close word, footer statement, rhythm space, buttons pill, mark: the product's own icon,
+	     ground sand, palette from the product (white ground, its blue-slate accent), type Geist
+	     moments: word-highlight on #cost -->
+	<slot />
+	<script is:inline type="module" src={asset("system.js")}></script>
+	<script is:inline type="module" src={asset("motion/motion.js")}></script>
+	<script is:inline type="module" src={asset("layout/layout.js")}></script>
+	<script is:inline type="module" src={asset("diagrams/mount.js")}></script>
+</body>
+</html>

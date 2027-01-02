@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* The landing site under site/ has its own styles; keep its class names out of the app. */
+@source not "../../site";
 
 /* ── Design tokens: light mode (default) ───────────────────── */
 :root {
